@@ -1,5 +1,18 @@
-Lorsque l'on renvoie des données depuis la vue il est possible de le safficher directement au sein de son html et de modifier cette donnée à l'aide de filtres.
+# RESSOURCES
+* [documentation officielle](https://docs.djangoproject.com/en/2.1/ref/templates/builtins/)
+* [djangobook](https://djangobook.com/builtin-template-tags-filters/)
 
+# PRINCIPES
+Lorsque l'on renvoie des données depuis la vue il est possible de l'afficher directement au sein de son html et de modifier cette donnée en utilisant des filtres ou des conditions.
+* Je veux n'afficher que les 2 décimales de mon nombre  : `{{txevopopan_1015|floatformat:1}}`
+* Je veux intégrer une condition, données positives ou négatives, pour afficher un picto particulier :
+`{% if txevopopan_1015|floatformat:1 >= '0' %}`
+                    `<i class='material-icons md-48' style='color: green'>trending_up</i>`
+                `{% else %}`
+                     `<i class='material-icons md-48'style='color: red'>trending_down</i>`
+                 `{% endif %`} 
+
+# EXEMPLE COMPLET
 ```
 # ---VUE---
 def get(request, user_input):
@@ -13,7 +26,19 @@ def get(request, user_input):
 			"form": form
 		}
 		return render(request, template_name, data)
+
 # ---TEMPLATE---
-<h1>{{txevopopan_1015|floatformat:1}}</h1>
+<div class='card'>
+    <div class='card-body'>
+        <h1 class='card-title'>
+               {% if txevopopan_1015|floatformat:1 >= '0' %}
+                    <i class='material-icons md-48' style='color: green'>trending_up</i>
+                {% else %}
+                     <i class='material-icons md-48'style='color: red'>trending_down</i>
+                 {% endif %}
+                 {{txevopopan_1015|floatformat:1}} %
+         </h1>
+    </div>
+</div>
 ```
 
